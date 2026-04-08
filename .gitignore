@@ -1,0 +1,6 @@
+# root-level dot-directories like `.nova`, `.vscode`, `.idea` and so on
+/.*/
+
+# OS-specific files
+.DS_Store
+*.swp
