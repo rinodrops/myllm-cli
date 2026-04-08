@@ -53,6 +53,7 @@ myllm translate --to fr "Hello"
 
 # Show help and list available tasks
 myllm --help
+myllm version
 myllm list
 myllm info <task>
 ```
