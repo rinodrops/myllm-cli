@@ -13,6 +13,9 @@ set -euo pipefail
 : "${WHICHLANG:=whichlang-cli}"
 : "${CURL:=curl}"
 
+# Version
+VERSION="1.0.0"
+
 # Configuration
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/myllm"
 CONFIG_FILE="$CONFIG_DIR/config.toml"
@@ -559,6 +562,7 @@ Usage: myllm <command> [options] [text]
 
 Commands:
   help                Show this help message
+  version             Show version number
   list                List available tasks
   info <task>         Show detailed information about a task
   translate [text]    Translate text with auto-detection
@@ -569,6 +573,8 @@ Options:
   --from <lang>       Source language for translation
   --with-clipboard    Read input from clipboard (macOS)
   --with-notify       Show notifications (macOS)
+  --version, -V       Show version number
+  --help, -h          Show this help message
 
 EOF
 }
@@ -759,6 +765,10 @@ main() {
                 show_help
                 exit 0
                 ;;
+            --version|-V)
+                echo "myllm $VERSION"
+                exit 0
+                ;;
             -*)
                 echo "Error: Unknown option: $1" >&2
                 show_help
@@ -779,6 +789,10 @@ main() {
     case "$task_name" in
         help)
             show_help
+            exit 0
+            ;;
+        version)
+            echo "myllm $VERSION"
             exit 0
             ;;
         list)
