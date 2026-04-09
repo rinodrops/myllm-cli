@@ -23,6 +23,8 @@ The installer:
 - Optionally installs `whichlang-cli` for automatic language detection
 - Creates `~/.config/myllm/config.toml` from the default template
 
+![Installer screenshot](assets/installer.png)
+
 ## Dependencies
 
 ### Required
@@ -36,6 +38,8 @@ The installer:
 - `whichlang-cli`: automatic language detection for translation (16 languages)
 
 ## Usage
+
+![Streaming response demo](assets/dict.gif)
 
 ```bash
 # Pipe text to a task
